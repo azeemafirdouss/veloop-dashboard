@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rewards summary</title>
+
+  <!-- CSS: colours and layout -->
+  <style>
+    body   { background: #161827; color: white; font-family: Arial, sans-serif;
+             max-width: 900px; margin: auto; padding: 20px; }
+    .cards { display: flex; gap: 12px; }
+    .card  { background: #262a45; border-radius: 12px; padding: 16px;
+             margin-bottom: 12px; flex: 1; }
+    .value { font-size: 32px; color: #ffc857; }
+    .badge { border: 1px solid #ffc857; border-radius: 20px; padding: 2px 10px; font-size: 13px; }
+    progress { width: 100%; height: 20px; }
+    button { background: #ffc857; border: 0; border-radius: 8px;
+             padding: 12px 20px; margin-bottom: 12px; cursor: pointer; }
+
+    /* On mobile, show cards one below another */
+    @media (max-width: 600px) {
+      .cards { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML: what you see on the page -->
+  <h1>Welcome back, Demo User</h1>
+  <p>Your rewards at a glance (sample data only).</p>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="card">
+    <h3>Progress to Level 4</h3>
+    <progress value="640" max="1000"></progress>
+    <p>640 of 1000 sample XP</p>
+  </div>
+
+  <button id="button">View activity</button>
+
+  <div class="card" id="activity" hidden>
+    <h3>Recent activity (sample)</h3>
+    <p>Watched an ad: +10 coins</p>
+    <p>Completed a task: +50 coins</p>
+  </div>
+
+  <!-- JavaScript: makes the page work -->
+  <script>
+    // One reusable function that makes a card
+    function makeCard(title, value) {
+      return '<div class="card"><h3>' + title + '</h3><div class="value">' + value + '</div><span class="badge">Sample</span></div>';
+    }
+
+    // Use it three times
+    document.getElementById("cards").innerHTML =
+      makeCard("🪙 Sample coins", 1250) +
+      makeCard("⭐ Sample level", 3) +
+      makeCard("✅ Sample tasks done", 5);
+
+    // Show or hide the activity list when the button is clicked
+    const button = document.getElementById("button");
+    const activity = document.getElementById("activity");
+
+    button.onclick = function () {
+      activity.hidden = !activity.hidden;
+      button.textContent = activity.hidden ? "View activity" : "Hide activity";
+    };
+  </script>
+
+</body>
+</html>
